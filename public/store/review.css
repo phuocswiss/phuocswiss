@@ -1,0 +1,51 @@
+/* Editorial refinements from the November review. Inter + Noto Serif Display. */
+h1,h2,h3,h4 { line-height:1.25; font-kerning:normal; }
+.hero h1 { font-size:clamp(3rem,5.2vw,5.5rem);line-height:1.2; }
+.hero h1 em { white-space:normal; }
+.section-heading { justify-content:center;text-align:center;flex-direction:column;align-items:center;gap:22px; }
+.section-heading .heading-aside { margin:0;max-width:560px; }
+.section-heading h2 { font-size:clamp(2rem,3.4vw,3.4rem);line-height:1.3;margin-top:16px; }
+.closing { padding:96px 24px;display:grid;justify-items:center;gap:24px; }
+.closing h2 { max-width:1100px;font-size:clamp(2.1rem,4.2vw,4.4rem);line-height:1.4;margin:0;text-wrap:balance; }
+.closing .eyebrow { line-height:1.8; }
+.closing .text-link { margin:0; }
+.closing > img { margin:0; }
+.product-caption h3,.collection-caption h3,.service-grid h3,.journal-card h3 { line-height:1.45; }
+.footer-brand p { line-height:1.5; }
+.footer-column .footer-phone { font-family:var(--sans);font-size:1.5rem;letter-spacing:.01em; }
+.review-reveal { animation:review-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes review-rise { from {opacity:.25;transform:translateY(22px)} to {opacity:1;transform:none} }
+/* Keep the close control outside the scrollable body of every boutique dialog. */
+dialog.review-dialog { padding:0;overflow:hidden; }
+dialog.review-dialog[open] { display:flex;flex-direction:column; }
+.dialog-tools { flex:none;min-height:58px;padding:7px 16px 7px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--ivory);border-bottom:1px solid var(--line);z-index:6; }
+.dialog-tools > span { font:500 .65rem/1.5 var(--sans);letter-spacing:.16em;color:var(--muted); }
+.dialog-tools .dialog-close { position:static;flex:none;width:44px;height:44px;min-width:44px;background:#eee7dd;color:var(--wine); }
+.dialog-body { min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable; }
+.product-dialog .dialog-body { display:grid;grid-template-columns:1.03fr 1fr; }
+.finder-dialog .dialog-body { display:grid;grid-template-columns:.85fr 1.15fr; }
+.appointment-dialog .dialog-body { display:grid;grid-template-columns:.8fr 1.2fr; }
+.size-dialog .dialog-body { padding:28px 48px 38px; }
+.drawer-dialog .dialog-body { padding:24px 32px; }
+.search-dialog .dialog-tools { background:#25151b;border-color:#ffffff22; }
+.search-dialog .dialog-tools > span { color:#dac2a7; }
+.dialog-top,.drawer-head { padding-top:24px; }
+.zoom-dialog .dialog-body > img { width:100%;height:min(70svh,700px);object-fit:contain;display:block; }
+.zoom-dialog .dialog-body > p { text-align:center;padding:14px;font-size:.8rem; }
+.contact-help { font:400 .8rem/1.8 var(--sans);color:var(--muted);margin-top:16px; }
+.contact-help a { text-decoration:underline;text-underline-offset:3px; }
+@media(max-width:1000px){.hero-content{width:49%;left:49%}.hero h1{font-size:clamp(2.8rem,5.5vw,4rem)}}
+@media(max-width:700px){
+ .hero-content{left:20px;width:calc(100% - 40px);text-align:center}.hero h1{font-size:clamp(2.55rem,8.5vw,3.5rem);line-height:1.25;margin:14px 0 20px}.hero-content .button{margin-top:20px}
+ .section-heading h2{font-size:clamp(1.9rem,7.5vw,2.8rem)}.closing{padding:64px 22px;gap:20px}.closing h2{font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.5}
+ .product-dialog .dialog-body,.finder-dialog .dialog-body,.appointment-dialog .dialog-body{display:block}
+ .size-dialog .dialog-body,.drawer-dialog .dialog-body{padding:24px}.dialog-tools{padding:5px 12px 5px 24px;min-height:54px}
+ .size-dialog h2,.appointment-content h2,.finder-content h2,.product-detail-copy h2{font-size:2rem;line-height:1.35}
+ .collection-caption h3{font-size:1.22rem}.collection-caption p{line-height:1.6}.collection-card{height:340px}.product-caption h3{font-size:1.15rem;min-height:0}.product-caption{min-height:190px}
+}
+@media(prefers-reduced-motion:reduce){.review-reveal{animation:none}html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.diamond-guide > * { min-width:0; }
+@media(max-width:380px){.diamond-tabs{gap:8px}.diamond-tabs button{font-size:1.25rem}.diamond-copy h2{font-size:2.2rem}.network-editorial h2{font-size:2.25rem}.bespoke-intro h2{font-size:2.3rem}}
+
+.product-gallery-thumbnails{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:15px 12px;position:relative;z-index:1}.product-gallery-thumbnails[hidden]{display:none}.product-gallery-thumbnails button{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center;border:1px solid #cab8a5;background:#f6f1e9;border-radius:4px;padding:6px}.product-gallery-thumbnails button[aria-pressed=true]{border:2px solid #672d46;background:#fff}.product-gallery-thumbnails img{width:100%;height:100%;max-height:50px;object-fit:contain}.product-gallery-thumbnails button:focus-visible{outline:2px solid #a78652;outline-offset:3px}

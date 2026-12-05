@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: phuocswiss-backend
+    runtime: node
+    plan: starter
+    numInstances: 1
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    disk:
+      name: phuocswiss-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: APP_MODE
+        value: production
+      - key: PHUOCSWISS_DATA_DIR
+        value: /var/data/phuocswiss
+      - key: TRUST_PROXY
+        value: "1"
+      - key: PUBLIC_ORIGIN
+        sync: false
+      - key: PHUOCSWISS_ADMIN_EMAIL
+        sync: false
+      - key: PHUOCSWISS_BOOTSTRAP_PASSWORD
+        sync: false
+      - key: PREVIEW_PASSWORD
+        sync: false
+      - key: NOTIFICATIONS_ENABLED
+        value: "0"

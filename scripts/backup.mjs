@@ -1,0 +1,10 @@
+import {backup} from 'node:sqlite';
+import {mkdirSync,cpSync,writeFileSync,readFileSync} from 'node:fs';
+import path from 'node:path';
+import {db,dataDir,hash,now} from '../server/db.mjs';
+const destination=path.join(dataDir,'backups',now().replaceAll(':','-').replaceAll('.','-'));
+mkdirSync(destination,{recursive:true,mode:0o700});
+await backup(db,path.join(destination,'phuocswiss.sqlite'));
+cpSync(path.join(dataDir,'files'),path.join(destination,'files'),{recursive:true});
+writeFileSync(path.join(destination,'manifest.json'),JSON.stringify({created_at:now(),database_sha256:hash(readFileSync(path.join(destination,'phuocswiss.sqlite'))),note:'Database snapshot and evidence files. Stop the service before restoring into a new data directory.'},null,2),{mode:0o600});
+db.close();console.log('Backup created:',destination);
