@@ -1,5 +1,5 @@
 services:
-  - type: web
+ - type: web
     name: phuocswiss-backend
     runtime: node
     plan: free
@@ -7,6 +7,7 @@ services:
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /healthz
+    
     # disk:
       # name: phuocswiss-data
       # mountPath: /var/data
@@ -22,6 +23,7 @@ services:
       # - key: PHUOCSWISS_DATA_DIR
       #   value: /var/data/phuocswiss
       - key: PHUOCSWISS_DATA_DIR
+        value: /tmp/phuocswiss
   value: /tmp/phuocswiss
       - key: TRUST_PROXY
         value: "1"
