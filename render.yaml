@@ -1,5 +1,6 @@
+
 services:
- - type: web
+  - type: web
     name: phuocswiss-backend
     runtime: node
     plan: starter
