@@ -2,17 +2,15 @@ services:
  - type: web
     name: phuocswiss-backend
     runtime: node
-    plan: free
+    plan: starter
     numInstances: 1
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /healthz
-    
-    # disk:
-      # name: phuocswiss-data
-      # mountPath: /var/data
-      # sizeGB: 1
-      
+    disk:
+      name: phuocswiss-data
+      mountPath: /var/data
+      sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: "24"
@@ -20,10 +18,8 @@ services:
         value: "0.0.0.0"
       - key: APP_MODE
         value: production
-      # - key: PHUOCSWISS_DATA_DIR
-      #   value: /var/data/phuocswiss
       - key: PHUOCSWISS_DATA_DIR
-        value: /tmp/phuocswiss
+        value: /var/data/phuocswiss
   value: /tmp/phuocswiss
       - key: TRUST_PROXY
         value: "1"
