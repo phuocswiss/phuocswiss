@@ -20,7 +20,6 @@ services:
         value: production
       - key: PHUOCSWISS_DATA_DIR
         value: /var/data/phuocswiss
-  value: /tmp/phuocswiss
       - key: TRUST_PROXY
         value: "1"
       - key: PUBLIC_ORIGIN
