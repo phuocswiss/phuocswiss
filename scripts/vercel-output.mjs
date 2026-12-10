@@ -9,7 +9,7 @@ const backend = new URL(value);
 if (backend.protocol !== 'https:' || backend.username || backend.password || backend.host === process.env.VERCEL_URL || backend.pathname !== '/' || backend.search || backend.hash) {
   throw new Error('PSWISS_BACKEND_ORIGIN must be a separate HTTPS origin, without a path or credentials.');
 }
-const access = process.env.PSWISS_SITE_ACCESS || 'private';
+const access = process.env.PSWISS_SITE_ACCESS || 'public';
 if (!['public', 'private'].includes(access)) throw new Error('PSWISS_SITE_ACCESS must be public or private.');
 const output = path.join(root, '.vercel', 'output');
 const assets = path.join(output, 'static');

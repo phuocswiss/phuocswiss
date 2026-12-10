@@ -22,8 +22,8 @@ Backend mới chạy ứng dụng ở gốc hostname, BASE_PATH để trống. H
 ### Trên Vercel
 
 1. Đưa nội dung ZIP sau khi giải nén lên kho Git riêng. Chọn Add New → Project → import kho.
-2. PSWISS_BACKEND_ORIGIN nhận URL HTTPS của backend gốc (ví dụ https://backend.example.com). PSWISS_SITE_ACCESS nhận `private` hoặc `public`.
-3. `private` chuyển mọi đường dẫn đến cổng preview của backend. Phải đặt PREVIEW_PASSWORD trên backend. `public` phục vụ frontend từ Vercel và chỉ proxy API, ảnh upload, catalog động và điểm đăng nhập preview. Để mở chế độ public, xóa PREVIEW_PASSWORD trên backend và khởi động lại.
+2. PSWISS_BACKEND_ORIGIN nhận URL HTTPS của backend gốc (ví dụ https://backend.example.com). PSWISS_SITE_ACCESS nhận `public` hoặc `private`; mặc định là `public`.
+3. `public` phục vụ frontend từ Vercel và chỉ proxy API, ảnh upload, catalog động và điểm đăng nhập preview. Để trang vào thẳng không hỏi mật khẩu, giữ PSWISS_SITE_ACCESS là `public` hoặc xóa biến này, đồng thời xóa PREVIEW_PASSWORD trên backend và khởi động lại. `private` chuyển mọi đường dẫn đến cổng preview của backend và cần PREVIEW_PASSWORD.
 4. Deploy rồi truy cập Production Domain. Nếu Vercel cấp hostname khác dự kiến, sửa PUBLIC_ORIGIN trên backend trước khi đăng nhập. Khi đổi biến trên Vercel phải redeploy.
 5. Mở /admin ở đúng hostname Vercel và đăng nhập bằng email/mật khẩu đã chọn. /private dành cho khách hàng. Demo cũ và bản mới dùng hai bộ dữ liệu riêng.
 
